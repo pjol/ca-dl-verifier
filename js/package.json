@@ -1,0 +1,30 @@
+{
+  "name": "js",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.11.1",
+  "dependencies": {
+    "@bedrock/vcb-verifier": "github:digitalbazaar/bedrock-vcb-verifier",
+    "@digitalbazaar/cborld": "github:digitalbazaar/cborld",
+    "@digitalbazaar/data-integrity": "^2.5.0",
+    "@digitalbazaar/data-integrity-context": "^2.0.1",
+    "@digitalbazaar/di-sd-primitives": "^3.1.0",
+    "@digitalbazaar/ecdsa-multikey": "^1.8.0",
+    "@digitalbazaar/ecdsa-xi-2023-cryptosuite": "^1.1.0",
+    "@digitalbazaar/multikey-context": "^2.0.1",
+    "@digitalbazaar/pdf417-dl-canonicalizer": "github:digitalbazaar/pdf417-dl-canonicalizer",
+    "@digitalbazaar/security-document-loader": "^3.1.0",
+    "base64url-universal": "^2.0.0",
+    "dotenv": "^17.2.3",
+    "jsonld": "^8.3.3",
+    "jsonld-signatures": "^11.5.0",
+    "rdf-canonize": "^4.0.1"
+  }
+}
