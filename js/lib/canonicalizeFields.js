@@ -5,7 +5,7 @@ export const canonicalizeData = (data, index) => {
   let result = ""
 
   for(let i = 0; i < 22; i++) {
-    if bits[i] === "1" {
+    if(bits[i] === "1") {
       result = result + fields[i] + "\n"
     }
   }

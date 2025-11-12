@@ -1,4 +1,5 @@
 import { aamva } from "@digitalbazaar/pdf417-dl-canonicalizer";
+import { canonize } from "./canonize.js"
 import {
   createHasher,
   hashCanonizedProof,
@@ -35,4 +36,12 @@ export async function createSignData({
   const hashConcat = concat(proofHash, docHash, externalHash);
 
   return hashConcat;
+}
+
+function concat(b1, b2, b3) {
+  const rval = new Uint8Array(b1.length + b2.length + b3.length);
+  rval.set(b1, 0);
+  rval.set(b2, b1.length);
+  rval.set(b3, b1.length + b2.length);
+  return rval;
 }

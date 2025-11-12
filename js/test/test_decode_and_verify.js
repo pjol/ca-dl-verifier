@@ -7,6 +7,7 @@ import { DataIntegrityProof } from '@digitalbazaar/data-integrity';
 import { loader } from "../lib/loader.js";
 import { ecdsaMultikeyKeyPair } from '../lib/pubkey.js';
 import { createCryptosuite } from "@digitalbazaar/ecdsa-xi-2023-cryptosuite";
+import { createSignData } from "../lib/createSignData.js"
 import * as EcdsaMultikey from '@digitalbazaar/ecdsa-multikey';
 import jsigs from 'jsonld-signatures';
 import dotenv from "dotenv";
@@ -43,25 +44,13 @@ const testDecodeAndVerify = async (data) => {
   const document = await parse({data: Uint8Array.from(Buffer.from(data)), selector: credential.credentialSubject.protectedComponentIndex})
 
   const index = decodeComponentIndex(credential.credentialSubject.protectedComponentIndex)
-  console.log("INDEX:", index.toString(2))
-
-  console.log("DOCUMENT:", credential)
-
-  console.log(document)
-
   const ordered = new TextDecoder("utf-8").decode(canonicalize({document}))
-  console.log(ordered)
-
   const canonicalized = canonicalizeData(ordered, index)
 
 
   const hashed = await hash({document})
-  console.log(hashed)
-  // console.log(data)
 
   const keyPair = await EcdsaMultikey.from({...ecdsaMultikeyKeyPair});
-  // const documentLoader = loader.build();
-
 
   const suite = new DataIntegrityProof({
     cryptosuite: createCryptosuite({extraInformation: canonicalized})
@@ -73,15 +62,14 @@ const testDecodeAndVerify = async (data) => {
     documentLoader: loader
   })
 
+  // const signData = await createSignData({
+  //   xi: canonicalized,
+  //   document: credential,
+  //   proof: credential.proof,
+  //   documentLoader: loader
+  // })
+
   console.log(result)
-  // const decoded = decode({data, encoding: "utf8"})
-
-  // console.log(decoded)
-  // console.log(decoded.subfiles[0].data)
-
-
-
-
 }
 console.log("DATA 1:\n")
 await testDecodeAndVerify(data1)
